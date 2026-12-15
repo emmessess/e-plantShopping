@@ -1,55 +1,65 @@
-/* LandingPage.css */
+/* Global Styles */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow: hidden;
 }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Landing Page */
 
 .landing-page {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   background-color: #f8f8f8;
+  overflow: hidden;
 }
+
+/* Background Image */
 
 .background-image {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background-image: url('https://cdn.pixabay.com/photo/2017/07/13/08/59/greenhouse-2499758_1280.jpg');
-  background-size: 100% 100%;
+  background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   filter: brightness(0.8);
 }
+
+/* Landing Page Content */
+
 .content {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  width: 100vw;
- top: 100px;
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px;
   backdrop-filter: blur(4px);
-  background-color: rgba(0,0,0,0.5);
-  gap: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  gap: 60px;
 }
 
 .landing_content {
- margin-top: 430px;
-  margin-left: 100px;
-  transform: translate(-50%, -50%);
   z-index: 1;
   text-align: center;
-  /* background-color: red; */
-  width: 400px;
-  height: 400px;
+  width: 35%;
+  max-width: 450px;
   display: flex;
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 15px;
 }
 
 .content p,
@@ -59,89 +69,178 @@
 
 .content h1 {
   font-size: 48px;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
 .content p {
-  font-size: 25px;
+  font-size: 22px;
+  line-height: 1.6;
 }
+
+/* Divider */
 
 .divider {
-  width: 50px;
-  height: 2px;
-  background-color: #4caf50;
+  width: 60px;
+  height: 3px;
+  background-color: #66bb6a;
   margin: 10px 0;
+  border-radius: 2px;
 }
 
+/* Get Started Button */
+
 .get-started-button {
-  padding: 15px 25px;
-  font-size: 23px;
+  padding: 15px 30px;
+  font-size: 22px;
+  font-weight: 600;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   background-color: #4caf50;
   color: white;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-top: 40px;
+  transition: background-color 0.3s ease,
+              transform 0.3s ease;
+  margin-top: 25px;
 }
 
 .get-started-button:hover {
-  background-color: #45a049;
+  background-color: #388e3c;
+  transform: translateY(-2px);
 }
 
-/* ProductList.css */
+.get-started-button:active {
+  transform: translateY(0);
+}
+
+.get-started-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* About Us */
+
+.aboutus_container {
+  width: 55%;
+  max-width: 800px;
+  z-index: 1;
+}
+
+.about-us-container {
+  color: white;
+  text-align: justify;
+}
+
+.about-us-description {
+  font-size: 26px !important;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.about-us-content {
+  font-size: 18px !important;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Product List */
 
 .product-list-container {
   position: absolute;
-  overflow-x: hidden;
-  top: 100vh;
-  /* Initially off-screen */
+  top: 100%;
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: rgba(255, 255, 255, 0.9);
-  /* Adjust background opacity as needed */
+  background-color: rgba(255, 255, 255, 0.95);
   transition: top 0.5s ease;
-  /* Smooth transition for top property */
+  overflow-x: hidden;
   overflow-y: auto;
-  /* Enable vertical scrolling */
   z-index: 2;
-  /* Ensure it's above landing page content */
   backdrop-filter: blur(5px);
 }
 
 .product-list-container.visible {
   top: 0;
 }
-/* LandingPage.css */
+
+/* Tablet Layout */
+
 @media screen and (max-width: 768px) {
   .content {
     flex-direction: column;
     align-items: center;
-    width: 100vw;
-    height: 100vh;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 40px;
   }
 
   .landing_content {
-    margin-top: 100px; /* Adjust as needed */
-    margin-left: 0;
-    width: 80%; /* Adjust as needed */
-    text-align: center;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .content h1 {
+    font-size: 38px;
+  }
+
+  .content p {
+    font-size: 20px;
   }
 
   .aboutus_container {
-    margin-top: 20px; /* Adjust as needed */
-    width: 80%; /* Adjust as needed */
+    width: 90%;
+  }
+
+  .about-us-description {
+    font-size: 22px !important;
+  }
+
+  .about-us-content {
+    font-size: 16px !important;
+  }
+
+  .get-started-button {
+    font-size: 20px;
+    margin-top: 15px;
   }
 }
 
+/* Mobile Layout */
+
 @media screen and (max-width: 480px) {
+  .content {
+    padding: 30px 15px;
+    gap: 30px;
+  }
+
   .landing_content {
-    margin-top: 50px; /* Adjust as needed */
-    width: 90%; /* Adjust as needed */
+    width: 100%;
+  }
+
+  .content h1 {
+    font-size: 30px;
+  }
+
+  .content p {
+    font-size: 18px;
   }
 
   .aboutus_container {
-    width: 90%; /* Adjust as needed */
+    width: 100%;
+  }
+
+  .about-us-description {
+    font-size: 20px !important;
+  }
+
+  .about-us-content {
+    font-size: 15px !important;
+    line-height: 1.7;
+  }
+
+  .get-started-button {
+    padding: 12px 24px;
+    font-size: 18px;
   }
 }
